@@ -1,0 +1,6 @@
+numpy==1.26.4
+pandas==2.2.3
+h2o==3.46.0.7
+scipy==1.13.1
+tqdm==4.67.1
+scikit-learn==1.5.1

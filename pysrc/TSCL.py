@@ -90,11 +90,11 @@ class TSCL_model:
         mean_2d = pca_mean.reshape(num_lats, num_lons)
 
         interp_func_eof = RegularGridInterpolator(
-            (lats_grid, lons_grid), eof_2d.transpose(1, 2, 0),
+            (lats_grid, lons_grid), eof_2d.transpose(1, 2, 0), method="cubic",
             bounds_error=False, fill_value=None
         )
         interp_func_mean = RegularGridInterpolator(
-            (lats_grid, lons_grid), mean_2d,
+            (lats_grid, lons_grid), mean_2d, method="cubic",
             bounds_error=False, fill_value=None
         )
 
@@ -109,8 +109,8 @@ class TSCL_model:
         # Fast row-wise dot product using einsum
         var = np.einsum('ij,ij->i', pc_t, eof_spatial) + mean_spatial
 
-        # Cap negative values to 0 using array broadcasting
-        var = np.maximum(var, 0)
+        # Cap negative values to 1e-6 using array broadcasting
+        var[var<0] = 1e-6
 
         return var
 
